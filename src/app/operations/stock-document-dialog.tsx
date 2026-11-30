@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightLeft, Banknote, Clock, CreditCard, FileText, Landmark, Package, PackagePlus, Plus, ShoppingCart, Trash2, UserPlus, Wallet } from "lucide-react";
+import { Banknote, Clock, CreditCard, Landmark, Package, Plus, Trash2, UserPlus } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import {
   createReceiptAction,
@@ -217,7 +217,6 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
       {mounted ? (
         <OperationDrawer
           title="Recepție marfă"
-          icon={PackagePlus}
           open={open}
           pending={pending}
           submitLabel="Salvează recepția"
@@ -253,10 +252,8 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
                   </div>
                 </div>
               ) : null}
-              {/* Ca la vânzare: de la cine și unde intră marfa, piesele, apoi totalul.
-                  Notițele, rar folosite, stau strânse. */}
-              <DrawerCard icon={FileText} title="Detalii">
-                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+              {/* Ca la editare: câmpurile direct pe panou, piesele, apoi totalul. */}
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
                 <Field label="Furnizor">
                   <SupplierPicker
                     className={inputClassName}
@@ -291,15 +288,14 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
                   <input className={inputClassName} name="externalNumber" placeholder="ex. AA 0123456" />
                 </Field>
               </div>
-              </DrawerCard>
 
               <DrawerCard
                 lines
-                icon={PackagePlus}
+                icon={Package}
                 title="Produse"
                 action={
                   <button className={secondaryButtonClassName} type="button" onClick={addLine}>
-                    <Plus className="size-4" aria-hidden="true" /> Produs
+                    <Plus className="size-4" aria-hidden="true" /> Adaugă produs
                   </button>
                 }
               >
@@ -311,10 +307,10 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
                     return (
                     <div
                       key={line.id}
-                      className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_5rem_7.5rem_8rem_2.25rem] md:items-start"
+                      className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:py-1 md:grid-cols-[minmax(0,1fr)_5rem_7.5rem_8rem_2.25rem] md:items-start"
                     >
                       <div>
-                        <p className="line-label mb-1 text-sm font-medium text-(--c-ink-2)">Produs</p>
+                        <p className="line-label mb-1 text-xs font-semibold leading-5 text-(--c-muted)">Produs</p>
                         <ProductSearchCombobox
                           showHint={false}
                           initialProduct={initialProductOf(line)}
@@ -356,7 +352,7 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
                         ) : null}
                       </Field>
                       <Field label="Sumă">
-                        <div className="flex h-9 items-center justify-end whitespace-nowrap px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
+                        <div className="flex h-9 items-center justify-end whitespace-nowrap md:h-8 px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
                           {money(lineVal)} lei
                         </div>
                       </Field>
@@ -372,17 +368,13 @@ export function StockDocumentDialog({ warehouses, suppliers, openFromUrl }: Stoc
               </DrawerCard>
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
-                <details className="group">
-                  <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-(--c-muted) hover:text-(--c-ink) [&::-webkit-details-marker]:hidden">
-                    <Plus className="size-4 group-open:rotate-45" aria-hidden="true" /> Notițe
-                  </summary>
+                <Field label="Notițe">
                   <textarea
-                    aria-label="Notițe"
-                    className={`${inputClassName} mt-2 min-h-16 resize-y py-2`}
+                    className={`${inputClassName} min-h-16 resize-y py-2`}
                     name="notes"
                     placeholder="transport, explicații"
                   />
-                </details>
+                </Field>
                 <DrawerTotal total={money(valoare)} vat={money(tvaTotal)} />
               </div>
             </form>
@@ -509,7 +501,6 @@ export function StockTransferDialog({
       {mounted ? (
         <OperationDrawer
           title="Transfer între locații"
-          icon={ArrowRightLeft}
           open={open}
           pending={pending}
           submitLabel="Salvează transferul"
@@ -518,8 +509,7 @@ export function StockTransferDialog({
         >
           <form ref={attachForm} onSubmit={onSubmit} className={drawerFormClassName} onKeyDown={(event) => handleEnterNavigation(event, addLine)}>
               <input name="idempotencyKey" type="hidden" value={draft.token} />
-              <DrawerCard icon={ArrowRightLeft} title="De unde și unde">
-                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+                <div className="grid gap-4 md:grid-cols-3">
                 <Field label="Data transferului">
                   <input
                     className={inputClassName}
@@ -572,15 +562,13 @@ export function StockTransferDialog({
                 </p>
               ) : null}
 
-              </DrawerCard>
-
               <DrawerCard
                 lines
                 icon={Package}
                 title="Produse"
                 action={
                   <button className={secondaryButtonClassName} type="button" onClick={addLine}>
-                    <Plus className="size-4" aria-hidden="true" /> Produs
+                    <Plus className="size-4" aria-hidden="true" /> Adaugă produs
                   </button>
                 }
               >
@@ -588,10 +576,10 @@ export function StockTransferDialog({
                   {lines.map((line, index) => (
                     <div
                       key={line.id}
-                      className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_7rem_2.25rem] md:items-start"
+                      className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:py-1 md:grid-cols-[minmax(0,1fr)_7rem_2.25rem] md:items-start"
                     >
                       <div>
-                        <p className="line-label mb-1 text-sm font-medium text-(--c-ink-2)">Produs</p>
+                        <p className="line-label mb-1 text-xs font-semibold leading-5 text-(--c-muted)">Produs</p>
                         <ProductSearchCombobox
                           showHint={false}
                           initialProduct={initialProductOf(line)}
@@ -884,7 +872,6 @@ export function StockSaleDialog({
       {mounted ? (
         <OperationDrawer
           title="Vânzare marfă"
-          icon={ShoppingCart}
           open={open}
           pending={pending}
           submitLabel="Salvează vânzarea"
@@ -895,10 +882,9 @@ export function StockSaleDialog({
               <input name="idempotencyKey" type="hidden" value={draft.token} />
               {/* Ordinea muncii la tejghea: cine cumpără, piesele, apoi cum plătește
                   lângă total. Factura și notițele, rar folosite, stau strânse. */}
-              <DrawerCard icon={FileText} title="Detalii">
                 {/* Pe telefon Data și Discountul (rar schimbate) stau alăturate,
                     ca piesele să urce mai aproape de ecranul de start. */}
-                <div className="grid grid-cols-2 gap-3 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+                <div className="grid grid-cols-2 gap-4 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
                 <Field label="Client" className="max-md:col-span-2">
                   <div className="flex gap-2">
                     <select
@@ -989,7 +975,6 @@ export function StockSaleDialog({
                   </div>
                 </Field>
               </div>
-              </DrawerCard>
 
               <DrawerCard
                 lines
@@ -998,7 +983,7 @@ export function StockSaleDialog({
                 action={
                   <div className="flex gap-2">
                     <button className={secondaryButtonClassName} type="button" onClick={() => addLine(false)}>
-                      <Plus className="size-4" aria-hidden="true" /> Produs
+                      <Plus className="size-4" aria-hidden="true" /> Adaugă produs
                     </button>
                     <button className={secondaryButtonClassName} type="button" onClick={() => addLine(true)}>
                       <Plus className="size-4" aria-hidden="true" /> Piesă externă
@@ -1012,7 +997,7 @@ export function StockSaleDialog({
                     if (line.external) {
                       const marja = ((Number(line.price) || 0) - (Number(line.cost) || 0)) * (Number(line.qty) || 0);
                       return (
-                        <div key={line.id} className="motion-line-item line-keep-labels grid gap-2 border-t border-(--c-line-2) bg-(--c-accent-soft) px-2.5 py-2.5 md:grid-cols-[minmax(0,1fr)_7rem_13rem_5rem_6.5rem_7.5rem_2.25rem] md:items-start">
+                        <div key={line.id} className="motion-line-item line-keep-labels grid gap-2 border-t border-(--c-line-2) bg-(--c-accent-soft) px-2.5 py-2.5 md:py-1 md:grid-cols-[minmax(0,1fr)_7rem_13rem_5rem_6.5rem_7.5rem_2.25rem] md:items-start">
                           <Field label="Piesă externă">
                             <input name="productId" type="hidden" value="" />
                             <input
@@ -1106,9 +1091,9 @@ export function StockSaleDialog({
                       : undefined;
                     const betterWarehouse = warehouses.find((warehouse) => warehouse.id === betterStock?.warehouseId);
                     return (
-                    <div key={line.id} className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_5rem_7.5rem_8rem_2.25rem] md:items-start">
+                    <div key={line.id} className="motion-line-item line-phone-row grid gap-2 border-t border-(--c-line-2) py-2.5 md:py-1 md:grid-cols-[minmax(0,1fr)_5rem_7.5rem_8rem_2.25rem] md:items-start">
                       <div>
-                        <p className="line-label mb-1 text-sm font-medium text-(--c-ink-2)">Produs</p>
+                        <p className="line-label mb-1 text-xs font-semibold leading-5 text-(--c-muted)">Produs</p>
                         <input name="externalName" type="hidden" value="" />
                         <input name="externalCode" type="hidden" value="" />
                         <input name="externalSupplierId" type="hidden" value="" />
@@ -1176,7 +1161,7 @@ export function StockSaleDialog({
                         />
                       </Field>
                       <Field label="Sumă">
-                        <div className="flex h-9 items-center justify-end whitespace-nowrap px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
+                        <div className="flex h-9 items-center justify-end whitespace-nowrap md:h-8 px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
                           {money(lineVal)} lei
                         </div>
                       </Field>
@@ -1188,7 +1173,6 @@ export function StockSaleDialog({
               </DrawerCard>
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
-                <DrawerCard icon={Wallet} title="Plată">
                 <div
                   className="grid gap-3 md:grid-cols-2"
                   onChange={(event) => {
@@ -1227,7 +1211,6 @@ export function StockSaleDialog({
                     </div>
                   </details>
                 </div>
-                </DrawerCard>
                 <DrawerTotal total={money(valoare)} vat={money(tvaTotal)} />
               </div>
             </form>

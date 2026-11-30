@@ -1,13 +1,12 @@
 "use client";
 
-import { ClipboardCheck, FileText, ListChecks, Plus, Trash2 } from "lucide-react";
+import { ClipboardCheck, ListChecks, Plus, Trash2 } from "lucide-react";
 import { memo, useMemo, useRef, useState } from "react";
 import {
   createInventoryAction,
   type OperationActionState,
 } from "@/app/operations/actions";
 import {
-  DrawerCard,
   DrawerField,
   DrawerSection,
   OperationDrawer,
@@ -217,7 +216,6 @@ export function InventoryDialog({
       {mounted ? (
         <OperationDrawer
           title="Inventar"
-          icon={ClipboardCheck}
           open={open}
           pending={pending}
           submitLabel="Salvează inventarul"
@@ -226,48 +224,37 @@ export function InventoryDialog({
         >
           <form ref={attachForm} onSubmit={onSubmit} className={drawerFormClassName} onKeyDown={(event) => handleEnterNavigation(event, addLine)}>
             <input name="idempotencyKey" type="hidden" value={draft.token} />
-            <DrawerCard
-              icon={FileText}
-              title="Detalii"
-              action={
-                summary.products > 0 ? (
-                  <p className="flex flex-wrap items-center gap-x-3 text-sm text-(--c-muted)">
-                    <span>
-                      <span className="font-semibold tabular-nums text-(--c-ink)">{summary.products}</span> produse
-                    </span>
-                    <span className="font-semibold tabular-nums text-(--c-green)">+{summary.plus} buc.</span>
-                    <span className="font-semibold tabular-nums text-(--c-red)">−{summary.minus} buc.</span>
-                    <span className="text-(--c-muted-2)">față de sistem</span>
-                  </p>
-                ) : null
-              }
-            >
-              <div className="grid gap-4 md:grid-cols-2">
-                <DrawerField label="Depozitul numărat">
-                  <select
-                    className={drawerInputClassName}
-                    name="warehouseId"
-                    required
-                    value={warehouseId}
-                    onChange={(event) => setWarehouseId(event.currentTarget.value)}
-                  >
-                    {warehouses.map((warehouse) => (
-                      <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>
-                    ))}
-                  </select>
-                </DrawerField>
-                <DrawerField label="Data">
-                  <input className={drawerInputClassName} defaultValue={today} name="documentDate" type="date" />
-                </DrawerField>
-              </div>
-            </DrawerCard>
+            {/* Ca la editare: câmpurile direct pe panou, fără card „Detalii". */}
+            <div className="grid gap-4 md:grid-cols-2">
+              <DrawerField label="Data inventarului">
+                <input className={drawerInputClassName} defaultValue={today} name="documentDate" type="date" />
+              </DrawerField>
+              <DrawerField label="Depozit">
+                <select
+                  className={drawerInputClassName}
+                  name="warehouseId"
+                  required
+                  value={warehouseId}
+                  onChange={(event) => setWarehouseId(event.currentTarget.value)}
+                >
+                  {warehouses.map((warehouse) => (
+                    <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>
+                  ))}
+                </select>
+              </DrawerField>
+            </div>
 
             <DrawerSection
               title={`Produse numărate${summary.products > 0 ? ` (${summary.products})` : ""}`}
               icon={ClipboardCheck}
-              description="Scrie cât ai numărat fizic — diferența o calculează sistemul."
               action={
                 <div className="flex flex-wrap items-center gap-2">
+                  {summary.products > 0 ? (
+                    <span className="mr-1 flex items-center gap-x-2 text-sm font-semibold tabular-nums" title="Față de sistem">
+                      <span className="text-(--c-green)">+{summary.plus}</span>
+                      <span className="text-(--c-red)">−{summary.minus}</span>
+                    </span>
+                  ) : null}
                   {uncountedLines > 0 ? (
                     <button className={drawerSecondaryButton} type="button" onClick={removeUncounted}>
                       Scoate necompletate ({uncountedLines})
@@ -276,7 +263,8 @@ export function InventoryDialog({
                   <AddedLinesFilter value={filter} onChange={setFilter} />
                   <StickerAddButton lines={lines} />
                   <button className={drawerSecondaryButton} type="button" onClick={addLine}>
-                    <Plus className="size-4" aria-hidden="true" /> Produs
+                    <Plus className="size-4" aria-hidden="true" />
+                    Adaugă produs
                   </button>
                 </div>
               }
@@ -297,17 +285,13 @@ export function InventoryDialog({
               ))}
             </DrawerSection>
 
-            <details className="group">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-(--c-muted) hover:text-(--c-ink) [&::-webkit-details-marker]:hidden">
-                <Plus className="size-4 group-open:rotate-45" aria-hidden="true" /> Notițe
-              </summary>
+            <DrawerField label="Notițe">
               <textarea
-                aria-label="Notițe"
-                className={`${drawerInputClassName} mt-2 min-h-16 resize-y py-2`}
+                className={`${drawerInputClassName} min-h-16 resize-y py-2`}
                 name="notes"
                 placeholder="cine a numărat, observații"
               />
-            </details>
+            </DrawerField>
           </form>
         </OperationDrawer>
       ) : null}
@@ -349,7 +333,7 @@ const InventoryLineRow = memo(function InventoryLineRow({
       style={hidden ? { display: "none" } : undefined}
     >
       <div>
-        <p className="line-label mb-1 text-[13px] font-medium leading-5 text-(--c-muted)">Produs</p>
+        <p className="line-label mb-1 text-xs font-semibold leading-5 text-(--c-muted)">Produs</p>
         <ProductSearchCombobox
           showHint={false}
           initialProduct={line.productId ? { id: line.productId, label: line.label } : null}

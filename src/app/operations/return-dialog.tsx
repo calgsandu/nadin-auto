@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Package, Undo2 } from "lucide-react";
+import { Package } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   createReturnAction,
@@ -92,7 +92,6 @@ export function ReturnDialog({ sales }: { sales: ReturnableSale[] }) {
       {open ? (
         <OperationDrawer
           title="Retur marfă"
-          icon={Undo2}
           pending={pending}
           submitLabel="Salvează returul"
           draft={draft.banner}
@@ -100,7 +99,6 @@ export function ReturnDialog({ sales }: { sales: ReturnableSale[] }) {
         >
           <form ref={attachForm} onSubmit={onSubmit} className={drawerFormClassName} onKeyDown={(event) => handleEnterNavigation(event)}>
                 <input name="idempotencyKey" type="hidden" value={draft.token} />
-                <DrawerCard icon={FileText} title="Detalii">
                   <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                     <Field label="Din vânzarea">
                       <select
@@ -132,7 +130,6 @@ export function ReturnDialog({ sales }: { sales: ReturnableSale[] }) {
                       />
                     </Field>
                   </div>
-                </DrawerCard>
 
                 {sale ? (
                   <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
@@ -161,7 +158,7 @@ export function ReturnDialog({ sales }: { sales: ReturnableSale[] }) {
                           return (
                             <div
                               key={line.productId}
-                              className="grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_7rem_8rem] md:items-center"
+                              className="grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_7rem_8rem] md:items-center md:py-1"
                             >
                               <input type="hidden" name="productId" value={line.productId} />
                               <div className="min-w-0">

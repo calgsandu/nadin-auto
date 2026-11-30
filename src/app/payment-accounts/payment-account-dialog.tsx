@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Package, Plus, Trash2, UserPlus } from "lucide-react";
+import { Package, Plus, Trash2, UserPlus } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import {
   DrawerCard,
@@ -148,7 +148,6 @@ export function PaymentAccountDialog({
       {mounted ? (
         <OperationDrawer
           title="Cont de plată nou"
-          icon={FileText}
           open={open}
           pending={pending}
           submitLabel="Emite contul"
@@ -162,7 +161,6 @@ export function PaymentAccountDialog({
                 onKeyDown={(event) => handleEnterNavigation(event, addLine)}
               >
                 <input name="idempotencyKey" type="hidden" value={draft.token} />
-                <DrawerCard icon={FileText} title="Detalii">
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
                   <Field label="Client">
                     <div className="flex gap-2">
@@ -220,7 +218,6 @@ export function PaymentAccountDialog({
                     <input className={inputClassName} defaultValue={defaultDueDate} name="dueDate" type="date" />
                   </Field>
                 </div>
-                </DrawerCard>
 
                 <DrawerCard
                   lines
@@ -228,7 +225,7 @@ export function PaymentAccountDialog({
                   title="Marfă"
                   action={
                     <button className={drawerSecondaryButton} type="button" onClick={addLine}>
-                      <Plus className="size-4" aria-hidden="true" /> Produs
+                      <Plus className="size-4" aria-hidden="true" /> Adaugă produs
                     </button>
                   }
                 >
@@ -238,10 +235,10 @@ export function PaymentAccountDialog({
                       return (
                         <div
                           key={line.id}
-                          className="motion-line-item grid gap-2 border-t border-(--c-line-2) py-2.5 md:grid-cols-[minmax(0,1fr)_5rem_8rem_8rem_2.25rem] md:items-start"
+                          className="motion-line-item grid gap-2 border-t border-(--c-line-2) py-2.5 md:py-1 md:grid-cols-[minmax(0,1fr)_5rem_8rem_8rem_2.25rem] md:items-start"
                         >
                           <div>
-                            <p className="line-label mb-1 text-[13px] font-medium leading-5 text-(--c-muted)">Produs</p>
+                            <p className="line-label mb-1 text-xs font-semibold leading-5 text-(--c-muted)">Produs</p>
                             <ProductSearchCombobox
                               showHint={false}
                               initialProduct={
@@ -284,7 +281,7 @@ export function PaymentAccountDialog({
                             />
                           </Field>
                           <Field label="Sumă">
-                            <div className="flex h-9 items-center justify-end whitespace-nowrap px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
+                            <div className="flex h-9 items-center justify-end whitespace-nowrap md:h-8 px-1 text-sm font-semibold tabular-nums text-(--c-ink)">
                               {money(calculated.gross)} lei
                             </div>
                           </Field>
