@@ -6,9 +6,10 @@ import {
   russianCatalogRewritePath,
 } from "@/lib/vitrina/request-locale";
 
-const authMiddleware = auth.middleware({
-  loginUrl: "/auth/sign-in",
-});
+// Lazy: Netlify evaluates this bundle at deploy time without env vars.
+let authMiddlewareInstance: ReturnType<typeof auth.middleware> | undefined;
+const authMiddleware = (request: NextRequest) =>
+  (authMiddlewareInstance ??= auth.middleware({ loginUrl: "/auth/sign-in" }))(request);
 
 export default function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
